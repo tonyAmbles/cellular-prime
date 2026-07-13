@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cellular Prime — 3D CA Visualizer</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport">
+        <canvas id="three-canvas"></canvas>
+        <div id="hud">gen 0 · pop 0</div>
+      </div>
+      <div id="panel">
+        <h1>Cellular Prime</h1>
+
+        <section>
+          <h2>Simulation</h2>
+          <div class="row">
+            <button id="btn-play" class="primary">Play</button>
+            <button id="btn-step">Step</button>
+            <button id="btn-reset">Reset</button>
+            <button id="btn-clear">Clear</button>
+          </div>
+          <label class="slider-row">
+            <span>Speed <b id="speed-label">10</b>/s</span>
+            <input id="speed" type="range" min="1" max="60" value="10" />
+          </label>
+        </section>
+
+        <section>
+          <h2>Grid</h2>
+          <div class="row">
+            <label>Size
+              <select id="grid-size">
+                <option>16</option>
+                <option>24</option>
+                <option selected>32</option>
+                <option>48</option>
+                <option>64</option>
+              </select>
+            </label>
+            <label>Boundary
+              <select id="boundary">
+                <option value="wrap" selected>Wrap (toroidal)</option>
+                <option value="fixed">Fixed (dead edge)</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h2>Rule</h2>
+          <label>Preset
+            <select id="preset"></select>
+          </label>
+          <label>Type
+            <select id="rule-type">
+              <option value="totalistic" selected>Outer-totalistic (birth/survival)</option>
+              <option value="linear">Linear / additive GF(2) (XOR)</option>
+            </select>
+          </label>
+
+          <div id="totalistic-editor">
+            <label>Birth counts <input id="birth" type="text" value="4" spellcheck="false" /></label>
+            <label>Survival counts <input id="survival" type="text" value="4" spellcheck="false" /></label>
+            <div class="row">
+              <label>States <input id="states" type="number" min="2" max="16" value="5" /></label>
+              <label>Neighborhood
+                <select id="neighborhood">
+                  <option value="moore" selected>Moore</option>
+                  <option value="vonneumann">von Neumann</option>
+                </select>
+              </label>
+              <label>Radius
+                <select id="radius">
+                  <option selected>1</option>
+                  <option>2</option>
+                </select>
+              </label>
+            </div>
+            <p class="hint">Counts accept ranges, e.g. <code>4,6,8-10</code>.</p>
+          </div>
+
+          <div id="linear-editor" hidden>
+            <p class="hint">Next state = XOR of checked neighbors (center = the cell itself).</p>
+            <div id="linear-mask"></div>
+          </div>
+
+          <button id="btn-apply-rule" class="primary">Apply rule</button>
+          <p id="rule-error" class="error" hidden></p>
+        </section>
+
+        <section>
+          <h2>Seed</h2>
+          <label class="slider-row">
+            <span>Density <b id="density-label">0.20</b></span>
+            <input id="density" type="range" min="1" max="99" value="20" />
+          </label>
+          <div class="row">
+            <button id="btn-seed-random">Random</button>
+            <button id="btn-seed-single">Single cell</button>
+            <button id="btn-seed-cluster">Center cluster</button>
+          </div>
+          <button id="btn-snapshot">Use current state as seed</button>
+          <p class="hint">Paint cells on the slice view below (pause first).</p>
+        </section>
+
+        <section>
+          <h2>View</h2>
+          <div class="row">
+            <label>Color by
+              <select id="color-mode">
+                <option value="state" selected>State</option>
+                <option value="age">Age</option>
+              </select>
+            </label>
+            <label class="check"><input id="prime-overlay" type="checkbox" /> Prime indices</label>
+          </div>
+          <div class="row">
+            <label>Slice axis
+              <select id="slice-axis">
+                <option value="0">X</option>
+                <option value="1">Y</option>
+                <option value="2" selected>Z</option>
+              </select>
+            </label>
+            <label class="slider-row grow">
+              <span>Depth <b id="depth-label">16</b></span>
+              <input id="slice-depth" type="range" min="0" max="31" value="16" />
+            </label>
+          </div>
+          <canvas id="slice-canvas"></canvas>
+        </section>
+
+        <section>
+          <h2>File</h2>
+          <div class="row">
+            <button id="btn-save">Save JSON</button>
+            <button id="btn-load">Load JSON</button>
+            <input id="file-input" type="file" accept=".json,application/json" hidden />
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
